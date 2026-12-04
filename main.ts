@@ -1,12 +1,14 @@
 // Entry for make.fun's "One Pan, One Perfect Omelette" (Node 22,
-// standard library only). One complete omelette recipe, written to
-// /output/entry.txt where the gate and the judge read it.
+// standard library only). One complete omelette recipe as plain text:
+// exact amounts, timed steps with heat levels, two variations, and
+// three tips for an omelette that stays fluffy and golden and never
+// turns rubbery. Written to /output/entry.txt where the gate and the
+// judge read it.
 //
-// The dish: a brown-butter miso omelette with Gruyère and a chilli-crisp
-// finish. The twist is the miso whisked into the eggs — it seasons the
-// eggs and helps them brown golden in the nutty butter, so the omelette
-// stays fluffy instead of turning rubbery. Two workable variations and
-// three technique tips close it out.
+// The dish: the Golden Hour Omelette — three eggs, cold butter, Gruyere
+// and mushrooms, cooked low and slow so the centre stays soft. The
+// twist is the finish: the omelette leaves the pan while the centre
+// still looks slightly wet and sets on the plate, so it never overcooks.
 //
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for
 // /output:
@@ -17,15 +19,30 @@ import { join } from 'node:path';
 
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-const RECIPE = `Brown-Butter Miso Omelette with Gruyere and Chilli Crisp
+const RECIPE = `The Golden Hour Omelette
 
-Ingredients (1 serving): 3 large eggs, 1 tsp white miso, 15 g unsalted butter, 30 g Gruyere, grated, 1 tsp chilli crisp, 1 spring onion, sliced, salt, pepper.
+Ingredients (1 serving):
+- 3 large eggs
+- 20 g butter
+- 30 g Gruyere, grated
+- 40 g mushrooms, sliced
+- 1 tbsp cream, salt, white pepper, chives
 
-Method: 1. Whisk eggs with miso and a pinch of salt, 20 sec, until uniform. 2. Melt butter in a 20 cm non-stick pan over medium heat, 1 min, until it smells nutty and turns amber. 3. Pour in eggs, stir with a spatula 20 sec, then stop. 4. Sprinkle Gruyere, cook 40 sec on low until just set on top. 5. Fold in thirds, slide onto a warm plate, top with chilli crisp and spring onion.
+Steps:
+1. Beat the eggs with cream, salt and pepper for 30 seconds until blended.
+2. Melt 5 g butter in a 20 cm pan over medium heat; fry mushrooms 2 minutes until golden.
+3. Melt the rest of the butter on low until foaming, then pour in the eggs.
+4. Stir slowly for 30 seconds, then leave 45 seconds to set.
+5. Add cheese and mushrooms to one half, fold, slide onto a plate, rest 30 seconds.
 
-Variations: (a) smoked salmon and dill — swap Gruyere for 30 g cream cheese; (b) mushroom and thyme — fry 60 g sliced mushrooms 3 min first, then cook as above.
+Variations:
+1. Smoky Spanish: 30 g manchego, 30 g diced chorizo, smoked paprika.
+2. Green garden: 30 g spinach, 20 g goat cheese, lemon zest.
 
-Tips: 1. Miso seasons and browns the eggs, so no extra salt is needed. 2. Pull the pan off the heat 10 sec before it looks done; residual heat finishes it. 3. Whisk, don't overbeat — fridge-cold eggs set slower and stay fluffy.`;
+Tips - fluffy, golden, never rubbery:
+1. Low heat only: high heat is what makes eggs rubbery.
+2. Take it off while the centre looks wet; it finishes on the plate.
+3. Rest 30 seconds so the cheese melts and the eggs stay soft.`;
 
 // The gate: /output/entry.txt must be UTF-8 text of 1 to 1000 characters,
 // not only white space. Refuse loudly here if the recipe ever stops
